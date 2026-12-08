@@ -3,7 +3,7 @@
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Renders a listing photo, or the monogram placeholder when there is no photo.
+ * @brief Renders a listing photo, or the logo placeholder when there is no photo.
  */
 
 import { escapeHtml } from './escape.js';
@@ -13,12 +13,12 @@ import { photoUrl } from '../services/photo-url.js';
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Builds the placeholder shown when a listing has no photo.
+ * @brief Builds the logo placeholder shown when a listing has no photo.
  *
  * @return HTML markup
  */
 function placeholderHtml() {
-  return '<div class="photo-placeholder" aria-hidden="true"><span class="monogram">WA</span></div>';
+  return '<div class="photo-placeholder" aria-hidden="true"><img class="photo-placeholder-mark" src="assets/logo-mark.png" alt="" width="256" height="256"></div>';
 }
 
 /**

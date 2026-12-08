@@ -64,14 +64,6 @@ svg.icon {
 .page-message h2 { font-size: 36px; margin-bottom: 10px; }
 .page-message p { color: var(--muted); }
 
-/* Monogram */
-.monogram {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1.5px solid var(--gold-dark);
-  display: grid; place-items: center; flex: none;
-  font: 600 19px/1 var(--serif); letter-spacing: .02em; color: var(--primary);
-}
-
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 30;
@@ -81,9 +73,8 @@ svg.icon {
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
-.brand b { display: block; font: 600 21px/1 var(--serif); }
-.brand small { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.brand { display: flex; align-items: center; flex: none; text-decoration: none; min-height: 44px; }
+.brand-logo { display: block; width: auto; height: 56px; }
 .site-nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
 .nav-link {
   text-decoration: none; font-size: 15px; padding: 0 12px; min-height: 44px;
@@ -108,7 +99,8 @@ svg.icon {
 .btn.full-width { width: 100%; }
 .btn svg.logo { width: 20px; height: 20px; fill: currentColor; }
 @media (max-width: 720px) {
-  .nav-link, .brand small { display: none; }
+  .nav-link { display: none; }
+  .site-header .brand-logo { height: 50px; }
   .site-nav .btn span { display: none; }
   .site-nav .btn { padding: 0 14px; }
 }
@@ -139,12 +131,10 @@ textarea { min-height: 200px; padding: 14px; line-height: 1.55; resize: vertical
 .photo > img { object-fit: cover; display: block; }
 .photo-placeholder {
   display: grid; place-items: center; container-type: size;
-  background: radial-gradient(120% 90% at 30% 20%, #0B6673 0%, #064E59 45%, #173D40 100%);
+  background: radial-gradient(120% 90% at 30% 20%, #FFFFFF 0%, var(--soft) 55%, var(--background-sage) 100%);
 }
-.photo-placeholder .monogram {
-  width: clamp(28px, 30cqmin, 150px); height: clamp(28px, 30cqmin, 150px);
-  font-size: clamp(12px, 13cqmin, 66px);
-  color: var(--gold-light); border-color: var(--gold-dark); border-width: 1.5px;
+.photo-placeholder-mark {
+  display: block; width: clamp(24px, 36cqmin, 180px); height: auto; opacity: .8;
 }
 
 /* Back link */
@@ -160,6 +150,7 @@ textarea { min-height: 200px; padding: 14px; line-height: 1.55; resize: vertical
   background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
 }
 .footer-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.site-footer .brand-logo { height: 64px; }
 .footer-social { display: flex; gap: 10px; }
 .footer-social a {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;

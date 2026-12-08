@@ -9,7 +9,12 @@ The site is plain HTML, CSS and JavaScript modules, with no build step. It runs 
 ```text
 .
 ├── assets/
-│   └── favicon.svg              # Site icon
+│   ├── apple-touch-icon.png     # Home screen icon
+│   ├── favicon-32.png           # Browser tab icon
+│   ├── favicon.svg              # Old WA monogram icon, not linked by the site
+│   ├── logo-mark.png            # Compass mark for placeholders and the agent card
+│   ├── logo.png                 # Broker logo
+│   └── walter.jpg               # Broker portrait
 ├── css/
 │   ├── admin.css                # Admin panel, loaded only when it opens
 │   ├── base.css                 # Colors, fonts, buttons, forms, header and footer

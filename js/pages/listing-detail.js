@@ -119,7 +119,7 @@ export function renderListingDetail(app, listing, listings) {
             <p>${escapeHtml(listing.description)}</p>
           </div>
           <div class="agent">
-            <span class="monogram">WA</span>
+            <img class="agent-mark" src="assets/logo-mark.png" alt="" width="256" height="256">
             <div><b>Walter Abel</b><div class="note">Corretor responsável · ${escapeHtml(contactInfo.whatsappDisplay)}</div></div>
           </div>
         </div>

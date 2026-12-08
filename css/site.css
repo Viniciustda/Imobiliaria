@@ -22,6 +22,11 @@
   transform: scale(1.04); transition: transform 7s linear;
 }
 .hero-slide.is-active > img { transform: scale(1.12); }
+.hero-slide > .photo-placeholder {
+  place-items: start end; padding: 8cqmin 8cqmin 0 0;
+  background: radial-gradient(110% 90% at 75% 15%, #0B6673 0%, #064E59 45%, #0A3338 100%);
+}
+.hero-slide .photo-placeholder-mark { opacity: .55; }
 .hero-fallback {
   position: absolute; inset: 0; overflow: hidden;
   background: radial-gradient(110% 90% at 75% 15%, #0B6673 0%, #064E59 45%, #0A3338 100%);
@@ -181,10 +186,11 @@
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .portrait {
   aspect-ratio: 4 / 5; border-radius: 28px; position: relative; overflow: hidden; display: grid; place-items: center;
-  background: radial-gradient(120% 90% at 30% 20%, #0B6673 0%, #064E59 45%, #173D40 100%);
+  background: radial-gradient(120% 90% at 30% 20%, #FFFFFF 0%, var(--background) 55%, var(--soft) 100%);
+  box-shadow: var(--shadow);
 }
-.portrait .monogram { width: 150px; height: 150px; font-size: 66px; color: var(--gold-light); border-width: 2px; border-color: var(--gold-dark); }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait-mark { width: 44%; max-width: 180px; height: auto; opacity: .8; }
+.portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .about h2 { font-size: clamp(40px, 5vw, 60px); margin-bottom: 18px; }
 .about p { color: var(--muted); max-width: 58ch; margin: 0 0 16px; }
 .about .registration { font-size: 15px; color: var(--gold-dark); font-weight: 600; margin-top: -8px; }
@@ -243,7 +249,7 @@
   padding: 0; position: relative; cursor: pointer; background: var(--soft); opacity: .7;
 }
 .thumbnails button[aria-current=true] { border-color: var(--primary); opacity: 1; }
-.thumbnails img, .thumbnails .photo-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumbnails button > img, .thumbnails .photo-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .detail-side { position: sticky; top: 84px; background: var(--card); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
 .detail-side h1 { font-size: clamp(32px, 3vw, 40px); margin: 6px 0 10px; }
 .detail-side .price { font-size: 30px; margin-top: 14px; }
@@ -258,7 +264,7 @@
 .description h2 { font-size: 34px; margin-bottom: 12px; }
 .description p { max-width: 68ch; white-space: pre-line; margin: 0; }
 .agent { display: flex; gap: 16px; align-items: center; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
-.agent .monogram { width: 60px; height: 60px; font-size: 26px; background: var(--primary); color: var(--gold-light); }
+.agent-mark { width: 60px; height: 60px; flex: none; border-radius: 50%; padding: 6px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
 .agent .note { font-size: 15px; }
 .mobile-bar { display: none; }
 @media (max-width: 960px) {
