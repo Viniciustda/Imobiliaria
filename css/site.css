@@ -189,7 +189,7 @@
   background: radial-gradient(120% 90% at 30% 20%, #FFFFFF 0%, var(--background) 55%, var(--soft) 100%);
   box-shadow: var(--shadow);
 }
-.portrait-mark { width: 44%; max-width: 180px; height: auto; opacity: .8; }
+.portrait-mark { width: 32%; max-width: 130px; height: auto; opacity: .8; }
 .portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .about h2 { font-size: clamp(40px, 5vw, 60px); margin-bottom: 18px; }
 .about p { color: var(--muted); max-width: 58ch; margin: 0 0 16px; }
