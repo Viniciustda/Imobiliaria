@@ -39,5 +39,8 @@ export const contactInfo = {
 /** Broker registration text, such as "CRECI-MG 00000". Hidden when empty. */
 export const brokerRegistration = '';
 
+/** Text burned into every listing photo before upload. Skipped when empty. */
+export const watermarkText = 'Walter Abel · Corretor de Imóveis';
+
 /** True while the Firebase settings above are still empty. */
 export const isDemoMode = !firebaseConfig.apiKey;

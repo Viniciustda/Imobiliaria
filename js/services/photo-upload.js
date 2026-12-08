@@ -3,10 +3,11 @@
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Resizes photos in the browser and uploads them to Cloudinary, or keeps them as data URLs in demo mode.
+ * @brief Resizes and watermarks photos in the browser, then uploads them to Cloudinary or keeps them as data URLs in demo mode.
  */
 
 import { cloudinaryConfig, isDemoMode } from '../config.js';
+import { drawWatermark } from './watermark.js';
 
 const UPLOAD_LONGEST_SIDE = 1600;
 const UPLOAD_JPEG_QUALITY = 0.82;
@@ -19,11 +20,11 @@ const DEMO_JPEG_QUALITY = 0.75;
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Draws an image file on a canvas no larger than the given side.
+ * @brief Draws an image file on a canvas no larger than the given side, with the watermark on top.
  *
  * @param file - image file chosen by the user
  * @param longestSide - maximum width or height in pixels
- * @return promise of the canvas with the resized image
+ * @return promise of the canvas with the resized and watermarked image
  */
 async function drawResized(file, longestSide) {
   const objectUrl = URL.createObjectURL(file);
@@ -39,6 +40,7 @@ async function drawResized(file, longestSide) {
     context.fillStyle = '#ffffff';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    drawWatermark(canvas);
     return canvas;
   } finally {
     URL.revokeObjectURL(objectUrl);
@@ -96,7 +98,7 @@ function sendToCloudinary(blob, onProgress) {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Resizes and stores one photo.
+ * @brief Resizes, watermarks and stores one photo.
  *
  * @param file - image file chosen by the user
  * @param onProgress - receives the sent fraction from 0 to 1
