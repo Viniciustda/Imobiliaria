@@ -1,0 +1,96 @@
+// @file firestore.rules
+// @author Vinicius Trindade
+// @date Dec 8, 2026
+// @brief Firestore security rules: anyone reads listings, only the admin account writes.
+//
+// Replace admin_email@gmail.com with the admin Google account written in lowercase
+// (the same as adminEmail in js/config.js). The rules compare it with the lowercased sign-in email.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Checks whether the request comes from the admin account with a verified email.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == "admin_email@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    // Checks whether a value is a whole number that is zero or more.
+    function isCount(value) {
+      return value is int && value >= 0;
+    }
+
+    // Checks the fields and types of a listing document.
+    function isValidListing(data) {
+      return data.keys().hasAll(['title', 'type', 'price', 'area', 'neighborhood', 'city',
+                                 'bedrooms', 'bathrooms', 'parkingSpots', 'description',
+                                 'photos', 'coverIndex', 'sold', 'featured', 'code',
+                                 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'type', 'price', 'area', 'neighborhood', 'city',
+                                'bedrooms', 'bathrooms', 'parkingSpots', 'description',
+                                'photos', 'coverIndex', 'sold', 'featured', 'code',
+                                'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.type in ['Casa', 'Apartamento', 'Cobertura', 'Terreno', 'Sala comercial',
+                         'Galpão', 'Chácara', 'Loja']
+        && data.price is number && data.price >= 0
+        && data.area is number && data.area >= 0
+        && data.neighborhood is string && data.neighborhood.size() <= 120
+        && data.city is string && data.city.size() <= 120
+        && isCount(data.bedrooms)
+        && isCount(data.bathrooms)
+        && isCount(data.parkingSpots)
+        && data.description is string && data.description.size() <= 20000
+        && data.photos is list && data.photos.size() <= 60
+        && isCount(data.coverIndex)
+        && data.sold is bool
+        && data.featured is bool
+        && data.code is string
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Checks a new listing: both dates come from the server and the code looks like WA101.
+    function isValidNewListing(data) {
+      return isValidListing(data)
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && data.code.matches('WA[0-9]+');
+    }
+
+    // Checks a listing change: the code and the creation date stay, the update date comes from the server.
+    function isValidListingChange(data, current) {
+      return isValidListing(data)
+        && data.createdAt == current.createdAt
+        && data.code == current.code
+        && data.updatedAt == request.time;
+    }
+
+    match /listings/{listingId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidNewListing(request.resource.data);
+      allow update: if isAdmin() && isValidListingChange(request.resource.data, resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Listing code counter. The first listing uses WA101 and leaves nextCode at 102,
+    // then each new listing adds one.
+    match /meta/counters {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['nextCode'])
+        && request.resource.data.nextCode == 102;
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['nextCode'])
+        && request.resource.data.nextCode == resource.data.nextCode + 1;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

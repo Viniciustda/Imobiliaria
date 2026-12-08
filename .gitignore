@@ -1,0 +1,14 @@
+# @file .gitignore
+# @author Vinicius Trindade
+# @date Dec 8, 2026
+# @brief Files kept out of the repository.
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and logs
+node_modules/
+*.log

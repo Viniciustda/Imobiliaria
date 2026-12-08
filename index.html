@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  @file index.html
+  @author Vinicius Trindade
+  @date Dec 8, 2026
+
+  @brief Single page of the Walter Abel real estate site. The JavaScript router fills the main element.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Walter Abel · Corretor de imóveis</title>
+  <meta name="description" content="Casas, apartamentos e terrenos em Belo Horizonte e região, com atendimento direto do corretor Walter Abel.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#inicio"><span class="monogram">WA</span><span><b>Walter Abel</b><small>Corretor de imóveis</small></span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal"></nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-rule"></div>
+      <div class="footer-row">
+        <a class="brand" href="#inicio"><span class="monogram">WA</span><span><b>Walter Abel</b><small>Corretor de imóveis</small></span></a>
+        <div class="footer-social" id="footer-social"></div>
+      </div>
+      <p class="footer-credits">© <span id="footer-year"></span> Walter Abel · Corretor de imóveis. Todos os direitos reservados.<br>Desenvolvido por <a class="footer-author" href="https://viniciustda.github.io/Vinicius-Trindade/pt/" target="_blank" rel="noopener">Vinicius Trindade</a>.</p>
+    </div>
+  </footer>
+
+  <div id="layer"></div>
+</body>
+</html>

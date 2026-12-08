@@ -1,0 +1,125 @@
+/**
+ * @file home.js
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Home page: hero, quick search, catalog, about and contact sections.
+ */
+
+import { brokerRegistration } from '../config.js';
+import { LISTING_TYPES } from '../data/listing-types.js';
+import { slideshowListings, uniqueNeighborhoods } from '../data/listing-queries.js';
+import { bindCatalog, catalogSectionHtml, currentFilters } from '../ui/catalog.js';
+import { contactSectionHtml } from '../ui/contact-section.js';
+import { escapeHtml } from '../ui/escape.js';
+import { optionsHtml, PRICE_STEPS } from '../ui/filters.js';
+import { heroHtml, startSlideshow } from '../ui/hero.js';
+import { icon, WHATSAPP_LOGO } from '../ui/icons.js';
+import { whatsappUrl, GENERAL_MESSAGE } from '../ui/whatsapp.js';
+
+const PORTRAIT_URL = 'assets/walter.jpg';
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Builds the quick search form shown under the hero.
+ *
+ * @param neighborhoods - neighborhood names for the region select
+ * @return HTML markup
+ */
+function quickSearchHtml(neighborhoods) {
+  const filters = currentFilters();
+  const typeOptions = [['', 'Todos os tipos'], ...LISTING_TYPES.map((type) => [type, type])];
+  const regionOptions = [['', 'Todas as regiões'], ...neighborhoods.map((name) => [name, name])];
+  const priceOptions = PRICE_STEPS.map(([value, label]) => [value, value ? label : 'Qualquer valor']);
+  return `
+    <form class="quick-search" id="quick-search">
+      <div><label for="quick-type">Tipo</label><select id="quick-type">${optionsHtml(typeOptions, filters.type)}</select></div>
+      <div><label for="quick-region">Região</label><select id="quick-region">${optionsHtml(regionOptions, filters.neighborhood)}</select></div>
+      <div><label for="quick-price">Preço até</label><select id="quick-price">${optionsHtml(priceOptions, filters.maxPrice)}</select></div>
+      <button class="btn primary" type="submit">Buscar imóveis</button>
+    </form>`;
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Builds the about section with the broker portrait.
+ *
+ * @return HTML markup
+ */
+function aboutSectionHtml() {
+  const registration = brokerRegistration ? `<p class="registration">${escapeHtml(brokerRegistration)}</p>` : '';
+  return `
+    <div class="band band-about" id="sobre">
+      <div class="wrap">
+        <div class="about">
+          <div class="portrait">
+            <span class="monogram">WA</span>
+            <img src="${PORTRAIT_URL}" alt="Walter Abel, corretor de imóveis" id="portrait-photo">
+          </div>
+          <div>
+            <h2>Walter Abel</h2>
+            ${registration}
+            <p>Corretor de imóveis autônomo em Belo Horizonte e região. Cada cliente é atendido por mim, do primeiro contato à entrega das chaves.</p>
+            <p>Se você quer comprar, vender ou só tirar uma dúvida, é só chamar no WhatsApp.</p>
+            <div class="features">
+              <div>${icon('talk')}<b>Atendimento direto</b>Você fala com o corretor, sem intermediários.</div>
+              <div>${icon('key')}<b>Do início ao fim</b>Visitas, negociação e documentação.</div>
+              <div>${icon('shield')}<b>Transparência</b>Preço claro e informação completa.</div>
+            </div>
+            <a class="btn primary" href="${whatsappUrl(GENERAL_MESSAGE)}" target="_blank" rel="noopener">${WHATSAPP_LOGO}Conversar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Removes the portrait photo when it is missing, so the monogram shows.
+ *
+ * @param image - portrait img element
+ */
+function bindPortraitFallback(image) {
+  if (image.complete && !image.naturalWidth) image.remove();
+  else image.addEventListener('error', () => image.remove());
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Renders the home page.
+ *
+ * @param app - main element
+ * @param listings - every listing
+ * @return function that stops the timers of the page
+ */
+export function renderHome(app, listings) {
+  const slides = slideshowListings(listings);
+  const neighborhoods = uniqueNeighborhoods(listings);
+  app.innerHTML = `
+    <div class="wrap">${heroHtml(slides)}${quickSearchHtml(neighborhoods)}</div>
+    ${catalogSectionHtml()}
+    ${aboutSectionHtml()}
+    ${contactSectionHtml()}`;
+
+  const catalogSection = app.querySelector('#imoveis');
+  const catalog = bindCatalog(catalogSection, listings);
+  app.querySelector('#quick-search').addEventListener('submit', (event) => {
+    event.preventDefault();
+    catalog.applyQuickSearch({
+      type: app.querySelector('#quick-type').value,
+      neighborhood: app.querySelector('#quick-region').value,
+      maxPrice: Number(app.querySelector('#quick-price').value),
+    });
+    catalogSection.scrollIntoView();
+  });
+  bindPortraitFallback(app.querySelector('#portrait-photo'));
+  return startSlideshow(app.querySelector('.hero'), slides);
+}

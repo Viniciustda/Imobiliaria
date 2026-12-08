@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- @file favicon.svg | @author Vinicius Trindade | @date Dec 8, 2026 | @brief WA monogram used as the site icon. -->
+  <circle cx="32" cy="32" r="31" fill="#064E59"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <text x="32" y="41" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="26" fill="#E4CD7C" letter-spacing="0.5">WA</text>
+</svg>
