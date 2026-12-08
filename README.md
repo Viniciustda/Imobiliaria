@@ -1,6 +1,6 @@
 # Imobiliaria
 
-Website for a real estate broker. Visitors browse the listings, filter them by price, region, type and features, open each listing with its photo gallery and contact the broker on WhatsApp with a ready message. A private admin panel lets the broker create, edit, highlight, mark as sold, hide from the site, share with clients and delete listings. Photos get the broker's watermark in the browser before they are uploaded.
+Website for a real estate broker. Visitors browse the listings, filter them by price, region, type and features, open each listing with its photo gallery and contact the broker on WhatsApp with a ready message. A private admin panel lets the broker create, edit, highlight, mark as sold, hide from the site, share with clients or as an Instagram story and delete listings. Photos get the broker's watermark in the browser before they are uploaded.
 
 The site is plain HTML, CSS and JavaScript modules, with no build step. It runs on GitHub Pages, stores data in Cloud Firestore, signs in with Firebase Auth and keeps photos on Cloudinary.
 
@@ -22,6 +22,7 @@ The site is plain HTML, CSS and JavaScript modules, with no build step. It runs 
 ├── js/
 │   ├── admin/
 │   │   ├── admin-page.js        # Admin entry and session handling
+│   │   ├── instagram-story.js   # Story image of a listing, ready for Instagram
 │   │   ├── listing-form.js      # Create and edit form
 │   │   ├── listing-list.js      # Listing list and its actions
 │   │   ├── login-view.js        # Sign-in view

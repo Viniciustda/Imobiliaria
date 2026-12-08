@@ -6,13 +6,35 @@
  * @brief Dialogs that ask the user to pick an action, including the confirmation for changes and removals.
  */
 
-import { icon, WHATSAPP_LOGO } from './icons.js';
+import { icon, INSTAGRAM_LOGO, WHATSAPP_LOGO } from './icons.js';
 
 /** Brand logos that a choice can show in place of a line icon. */
-const BRAND_LOGOS = { whatsapp: WHATSAPP_LOGO };
+const BRAND_LOGOS = { instagram: INSTAGRAM_LOGO, whatsapp: WHATSAPP_LOGO };
 
 /** Closes the dialog on screen with no answer, or null when no dialog is open. */
-let dismissOpenDialog = null;
+let dismissCurrentDialog = null;
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Closes the dialog on screen with no answer, if there is one, so a new dialog can take its place.
+ */
+export function dismissOpenDialog() {
+  dismissCurrentDialog?.();
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Keeps the function that closes the dialog on screen, so the next dialog can close it first.
+ *
+ * @param dismiss - function that closes the dialog, or null when no dialog is open
+ */
+export function trackOpenDialog(dismiss) {
+  dismissCurrentDialog = dismiss;
+}
 
 /**
  * @author Vinicius Trindade
@@ -44,7 +66,7 @@ function choiceButton(choice, index) {
  * @return promise of the value of the chosen button, or null when the dialog is dismissed
  */
 export function choiceDialog({ title, text, choices, grid = false }) {
-  dismissOpenDialog?.();
+  dismissOpenDialog();
   const layer = document.getElementById('layer');
   const previousFocus = document.activeElement;
 
@@ -73,7 +95,7 @@ export function choiceDialog({ title, text, choices, grid = false }) {
      * @param answer - value of the chosen button, or null when dismissed
      */
     function close(answer) {
-      dismissOpenDialog = null;
+      trackOpenDialog(null);
       document.removeEventListener('keydown', onKeyDown);
       layer.innerHTML = '';
       if (previousFocus?.isConnected) previousFocus.focus();
@@ -98,7 +120,7 @@ export function choiceDialog({ title, text, choices, grid = false }) {
       }
     }
 
-    dismissOpenDialog = () => close(null);
+    trackOpenDialog(() => close(null));
     document.addEventListener('keydown', onKeyDown);
     modal.addEventListener('click', (event) => {
       if (event.target === modal) close(null);

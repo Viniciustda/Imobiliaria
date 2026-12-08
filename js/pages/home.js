@@ -57,8 +57,8 @@ function aboutSectionHtml() {
       <div class="wrap">
         <div class="about">
           <div class="portrait">
-            <img class="portrait-mark" src="assets/logo-mark.png" alt="" width="256" height="256">
             <img class="portrait-photo" src="${PORTRAIT_URL}" alt="Walter Abel, corretor de imóveis" id="portrait-photo" width="1148" height="1280">
+            <img class="portrait-mark" src="assets/logo-mark.png" alt="" width="256" height="256">
           </div>
           <div>
             <h2>Walter Abel</h2>
@@ -81,7 +81,7 @@ function aboutSectionHtml() {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Removes the portrait photo when it is missing, so the logo mark shows.
+ * @brief Removes the portrait photo when it is missing, so only the logo mark shows.
  *
  * @param image - portrait img element
  */
