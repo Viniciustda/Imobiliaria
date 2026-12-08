@@ -54,7 +54,7 @@ function loadServices() {
  * @brief Turns a Firestore document into a plain listing object.
  *
  * @param snapshot - Firestore document snapshot
- * @return listing with id and dates in milliseconds
+ * @return listing with id, dates in milliseconds and hidden as a boolean
  */
 function toListing(snapshot) {
   const data = snapshot.data();
@@ -62,6 +62,7 @@ function toListing(snapshot) {
     ...data,
     id: snapshot.id,
     photos: Array.isArray(data.photos) ? data.photos : [],
+    hidden: data.hidden === true,
     createdAt: data.createdAt?.toMillis?.() ?? 0,
     updatedAt: data.updatedAt?.toMillis?.() ?? 0,
   };
@@ -71,7 +72,22 @@ function toListing(snapshot) {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Reads every listing once.
+ * @brief Reads the listings shown on the public site. The filter matches the read rule.
+ *
+ * @return promise of an array of visible listings
+ */
+export async function listPublic() {
+  const { database, firestoreModule } = await loadServices();
+  const { collection, getDocs, query, where } = firestoreModule;
+  const result = await getDocs(query(collection(database, LISTINGS_COLLECTION), where('hidden', '==', false)));
+  return result.docs.map(toListing);
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Reads every listing once, hidden ones included. Only the admin can run it.
  *
  * @return promise of an array of listings
  */
@@ -118,6 +134,7 @@ export async function create(data) {
     transaction.set(counterRef, { nextCode: nextCode + 1 });
     transaction.set(listingRef, {
       sold: false,
+      hidden: false,
       ...data,
       code: `WA${nextCode}`,
       createdAt: serverTimestamp(),
@@ -193,6 +210,19 @@ export async function setSold(id, sold) {
  */
 export async function setFeatured(id, featured) {
   await patchListing(id, { featured });
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Hides a listing from the public site or shows it again.
+ *
+ * @param id - listing id
+ * @param hidden - true to keep the listing only in the admin panel
+ */
+export async function setHidden(id, hidden) {
+  await patchListing(id, { hidden });
 }
 
 /**

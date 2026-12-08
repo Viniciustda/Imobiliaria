@@ -16,8 +16,8 @@ let storePromise = null;
  *
  * @brief Loads the store module once.
  *
- * @return promise of the store module (listAll, get, create, update, remove, setSold,
- *         setFeatured, signIn, signOut, onAuthChange, isAdmin)
+ * @return promise of the store module (listPublic, listAll, get, create, update, remove, setSold,
+ *         setFeatured, setHidden, signIn, signOut, onAuthChange, isAdmin)
  */
 export function getStore() {
   if (!storePromise) {

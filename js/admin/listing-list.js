@@ -3,7 +3,7 @@
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Admin list of listings with search, counts and the edit, highlight, sold and delete actions.
+ * @brief Admin list of listings with search, counts and the edit, highlight, sold, hide and delete actions.
  */
 
 import { compareSoldLastNewestFirst, coverPhoto } from '../data/listing-queries.js';
@@ -18,7 +18,28 @@ import { showToast } from '../ui/toast.js';
 const SAVE_ERROR_MESSAGE = 'Não deu para salvar. Confira a internet e tente de novo.';
 
 /** Action of the button that takes the place of another after a change. */
-const SWAPPED_ACTIONS = { sold: 'relist', relist: 'sold' };
+const SWAPPED_ACTIONS = { sold: 'relist', relist: 'sold', hide: 'show', show: 'hide' };
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Builds the status pills of a row: visibility, sale and highlight.
+ *
+ * @param listing - listing object
+ * @return HTML markup
+ */
+function statusPillsHtml(listing) {
+  if (listing.hidden) {
+    const soldPill = listing.sold ? '<span class="pill is-off">Vendido</span>' : '';
+    return `<span class="pill is-hidden">Oculto do site</span>${soldPill}`;
+  }
+  const salePill = listing.sold
+    ? '<span class="pill is-off">Vendido</span>'
+    : '<span class="pill is-on">À venda no site</span>';
+  const featuredPill = listing.featured && !listing.sold ? '<span class="pill is-featured">Passa no topo</span>' : '';
+  return salePill + featuredPill;
+}
 
 /**
  * @author Vinicius Trindade
@@ -31,25 +52,25 @@ const SWAPPED_ACTIONS = { sold: 'relist', relist: 'sold' };
  */
 function rowHtml(listing) {
   const id = escapeHtml(listing.id);
-  const statusPill = listing.sold
-    ? '<span class="pill is-off">Vendido</span>'
-    : '<span class="pill is-on">À venda no site</span>';
-  const featuredPill = listing.featured && !listing.sold ? '<span class="pill is-featured">Passa no topo</span>' : '';
   const saleButton = listing.sold
     ? `<button type="button" class="btn soft" data-action="relist" data-id="${id}">${icon('home')}Anunciar de novo</button>`
     : `<button type="button" class="btn soft" data-action="sold" data-id="${id}">${icon('check')}Vendido</button>`;
+  const visibilityButton = listing.hidden
+    ? `<button type="button" class="btn soft" data-action="show" data-id="${id}">${icon('eye')}Mostrar no site</button>`
+    : `<button type="button" class="btn soft" data-action="hide" data-id="${id}">${icon('eyeOff')}Ocultar</button>`;
   return `
-    <div class="admin-row">
+    <div class="admin-row${listing.hidden ? ' is-hidden' : ''}">
       <div class="photo">${photoHtml(coverPhoto(listing), { width: CARD_WIDTH, alt: listing.title })}</div>
       <div>
         <h3>${escapeHtml(listing.title)}</h3>
         <div class="row-meta">${formatPrice(listing.price)} · ${escapeHtml(listing.neighborhood)} · ${escapeHtml(listing.code)}</div>
-        ${statusPill}${featuredPill}
+        <div class="row-pills">${statusPillsHtml(listing)}</div>
       </div>
       <div class="row-actions">
         <button type="button" class="btn soft" data-action="edit" data-id="${id}">${icon('edit')}Editar</button>
         <button type="button" class="btn soft${listing.featured ? ' is-on' : ''}" data-action="feature" data-id="${id}" aria-pressed="${Boolean(listing.featured)}">${icon('star')}${listing.featured ? 'No topo' : 'Pôr no topo'}</button>
         ${saleButton}
+        ${visibilityButton}
         <button type="button" class="btn delete" data-action="delete" data-id="${id}">${icon('trash')}Excluir</button>
       </div>
     </div>`;
@@ -66,6 +87,7 @@ function rowHtml(listing) {
  */
 function featureToastMessage(listing) {
   if (!listing.featured) return 'Ele não passa mais no topo.';
+  if (listing.hidden) return 'Marcado. Ele aparece no topo quando voltar a aparecer no site.';
   if (listing.sold) return 'Marcado. Ele aparece no topo se voltar a ser anunciado.';
   return 'Agora ele passa no topo da página inicial.';
 }
@@ -108,10 +130,12 @@ export async function renderListingList(container, { store, onCreate, onEdit, on
    * @brief Redraws the counts and the rows that match the search.
    */
   function renderRows() {
-    const available = listings.filter((listing) => !listing.sold).length;
+    const shown = listings.filter((listing) => !listing.hidden);
+    const available = shown.filter((listing) => !listing.sold).length;
     container.querySelector('#admin-stats').innerHTML = `
       <div><b>${available}</b>à venda</div>
-      <div><b>${listings.length - available}</b>vendidos</div>`;
+      <div><b>${shown.length - available}</b>vendidos</div>
+      <div><b>${listings.length - shown.length}</b>ocultos</div>`;
     const query = searchText.trim().toLowerCase();
     const visible = listings
       .filter((listing) => !query || `${listing.title} ${listing.neighborhood} ${listing.code}`.toLowerCase().includes(query))
@@ -218,6 +242,34 @@ export async function renderListingList(container, { store, onCreate, onEdit, on
         ) {
           await runChange(() => store.setSold(listing.id, false), () => { listing.sold = false; }, 'Imóvel anunciado de novo.', button);
         }
+        break;
+      case 'hide':
+        if (
+          await confirmDialog({
+            title: 'Ocultar este imóvel?',
+            text: `${quotedTitle} sai do site, mas continua aqui no painel. Você pode mostrar de novo quando quiser.`,
+            confirmLabel: 'Sim, ocultar',
+          })
+        ) {
+          await runChange(
+            () => store.setHidden(listing.id, true),
+            () => {
+              listing.hidden = true;
+            },
+            'Imóvel ocultado. Ele não aparece mais no site.',
+            button,
+          );
+        }
+        break;
+      case 'show':
+        await runChange(
+          () => store.setHidden(listing.id, false),
+          () => {
+            listing.hidden = false;
+          },
+          'Imóvel visível no site de novo.',
+          button,
+        );
         break;
       case 'delete':
         if (

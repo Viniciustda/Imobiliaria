@@ -109,6 +109,21 @@ function errorSlotHtml(field) {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
+ * @brief Writes the toast shown after the form saves.
+ *
+ * @param editing - true when an existing listing was changed
+ * @param hidden - true when the listing stays only in the panel
+ * @return message
+ */
+function savedToastMessage(editing, hidden) {
+  if (editing) return 'Alterações salvas.';
+  return hidden ? 'Imóvel salvo. Ele fica só aqui no painel.' : 'Imóvel publicado no site!';
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
  * @brief Renders the form and saves the listing.
  *
  * @param container - element that receives the form
@@ -131,6 +146,7 @@ export function renderListingForm(container, { store, listing, neighborhoods, on
         photos: [],
         coverIndex: 0,
         featured: false,
+        hidden: false,
       };
   const counts = { bedrooms: draft.bedrooms || 0, bathrooms: draft.bathrooms || 0, parkingSpots: draft.parkingSpots || 0 };
 
@@ -186,9 +202,11 @@ export function renderListingForm(container, { store, listing, neighborhoods, on
         </div>
       </section>
       <section class="form-box">
-        <h2><i>4</i>Página inicial</h2>
-        <label class="switch"><input type="checkbox" id="listing-featured"${draft.featured ? ' checked' : ''}> Mostrar este imóvel passando no topo da página inicial</label>
-        <div class="hint">A foto de capa aparece em tela grande, junto com o título e o preço. Imóveis vendidos não passam no topo.</div>
+        <h2><i>4</i>No site</h2>
+        <label class="switch"><input type="checkbox" id="listing-visible" aria-describedby="visible-hint"${draft.hidden ? '' : ' checked'}> Mostrar este imóvel no site</label>
+        <div class="hint" id="visible-hint">Desligado, o imóvel fica só aqui no painel e não aparece para os visitantes.</div>
+        <label class="switch"><input type="checkbox" id="listing-featured" aria-describedby="featured-hint"${draft.featured ? ' checked' : ''}> Mostrar este imóvel passando no topo da página inicial</label>
+        <div class="hint" id="featured-hint">A foto de capa aparece em tela grande, junto com o título e o preço. Imóveis vendidos ou ocultos não passam no topo.</div>
       </section>
       <div class="save-bar">
         <button type="button" class="btn soft" id="form-cancel">Cancelar</button>
@@ -292,6 +310,7 @@ export function renderListingForm(container, { store, listing, neighborhoods, on
       parkingSpots: counts.parkingSpots,
       description: field('description').value.trim(),
       featured: field('featured').checked,
+      hidden: !field('visible').checked,
       photos: photoManager.getPhotos(),
       coverIndex: photoManager.getCoverIndex(),
     };
@@ -364,7 +383,7 @@ export function renderListingForm(container, { store, listing, neighborhoods, on
       if (listing) await store.update(listing.id, data);
       else await store.create(data);
       onDataChanged();
-      showToast(listing ? 'Alterações salvas.' : 'Imóvel publicado no site!');
+      showToast(savedToastMessage(Boolean(listing), data.hidden));
       onDone();
     } catch (error) {
       setSaveState(false, 'Salvar imóvel');

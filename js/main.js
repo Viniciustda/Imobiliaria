@@ -54,13 +54,13 @@ function readHash() {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Reads the listings once and keeps them until the admin changes something.
+ * @brief Reads the listings shown on the public site once and keeps them until the admin changes something.
  *
- * @return promise of an array of listings
+ * @return promise of an array of visible listings
  */
 function loadListings() {
   if (!listingsPromise) {
-    listingsPromise = getStore().then((store) => store.listAll());
+    listingsPromise = getStore().then((store) => store.listPublic());
     listingsPromise.catch(() => {
       listingsPromise = null;
     });
@@ -131,7 +131,7 @@ async function showAdmin(routeId) {
  * @brief Shows the home page, or only scrolls to a section when it is already on screen.
  *
  * @param section - id of the section in the hash, or an empty text
- * @param listings - every listing
+ * @param listings - listings shown on the public site
  */
 function showHome(section, listings) {
   const wasHome = currentView === 'home';

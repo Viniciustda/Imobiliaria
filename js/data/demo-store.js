@@ -45,13 +45,14 @@ function buildSeed() {
  * @date Dec 8, 2026
  *
  * @brief Reads all listings from localStorage, seeding them on the first run.
+ *        Listings saved before the hidden field existed count as visible.
  *
  * @return array of listings
  */
 function readListings() {
   try {
     const stored = JSON.parse(localStorage.getItem(LISTINGS_KEY));
-    if (Array.isArray(stored)) return stored;
+    if (Array.isArray(stored)) return stored.map((listing) => ({ ...listing, hidden: listing.hidden === true }));
   } catch {
     // Broken or missing data falls back to the seed.
   }
@@ -115,7 +116,19 @@ function patchListing(id, changes) {
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Lists every listing.
+ * @brief Lists the listings shown on the public site.
+ *
+ * @return promise of an array of visible listings
+ */
+export async function listPublic() {
+  return readListings().filter((listing) => !listing.hidden);
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Lists every listing, hidden ones included, for the admin panel.
  *
  * @return promise of an array of listings
  */
@@ -149,7 +162,7 @@ export async function create(data) {
   const listings = readListings();
   const now = Date.now();
   const id = `demo-${now}`;
-  listings.unshift({ sold: false, ...data, id, code: takeNextCode(), createdAt: now, updatedAt: now });
+  listings.unshift({ sold: false, hidden: false, ...data, id, code: takeNextCode(), createdAt: now, updatedAt: now });
   writeListings(listings);
   return id;
 }
@@ -203,6 +216,19 @@ export async function setSold(id, sold) {
  */
 export async function setFeatured(id, featured) {
   patchListing(id, { featured });
+}
+
+/**
+ * @author Vinicius Trindade
+ * @date Dec 8, 2026
+ *
+ * @brief Hides a listing from the public site or shows it again.
+ *
+ * @param id - listing id
+ * @param hidden - true to keep the listing only in the admin panel
+ */
+export async function setHidden(id, hidden) {
+  patchListing(id, { hidden });
 }
 
 /**

@@ -4,6 +4,8 @@
  * @date Dec 8, 2026
  *
  * @brief Sample listings that fill the demo store the first time it runs.
+ *
+ * The last one is hidden, to show a listing that stays only in the admin panel.
  */
 
 export const SAMPLE_LISTINGS = [
@@ -20,6 +22,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 4,
     featured: true,
     sold: false,
+    hidden: false,
     description:
       'Casa de arquitetura contemporânea em rua tranquila, com pé-direito duplo na sala, grandes panos de vidro e integração total com a área de lazer.\n\nSão 4 suítes, sendo a principal com closet e varanda. Piscina aquecida, espaço gourmet e jardim. Condomínio fechado com portaria 24 horas.',
   },
@@ -36,6 +39,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 2,
     featured: true,
     sold: false,
+    hidden: false,
     description:
       'Andar alto, sol da manhã e vista aberta. Sala para dois ambientes ligada à varanda gourmet, cozinha planejada e 1 suíte.\n\nPrédio com piscina, academia e salão de festas. A poucos passos da Praça da Savassi, de cafés e do comércio do bairro.',
   },
@@ -52,6 +56,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 3,
     featured: true,
     sold: false,
+    hidden: false,
     description:
       'Cobertura duplex com terraço privativo, piscina e churrasqueira, com vista para a Serra do Curral.\n\nNo piso inferior, 4 quartos (2 suítes) e sala ampla. Acabamento de alto padrão e elevador com acesso direto.',
   },
@@ -68,6 +73,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 1,
     featured: false,
     sold: false,
+    hidden: false,
     description:
       'Reformado, pronto para morar. Ótimo para quem quer praticidade perto de tudo: metrô, faculdades, hospitais e a Avenida Afonso Pena.\n\nCondomínio baixo e portaria eletrônica.',
   },
@@ -84,6 +90,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 3,
     featured: true,
     sold: false,
+    hidden: false,
     description:
       'Casa térrea em lote de 360 m², com quintal grande, área de churrasco e varanda.\n\nA 5 minutos da Lagoa da Pampulha. Ideal para família com crianças ou pets.',
   },
@@ -100,6 +107,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 0,
     featured: false,
     sold: false,
+    hidden: false,
     description:
       'Terreno plano e pronto para construir, em condomínio com segurança 24 horas, área verde e quadra.\n\nDocumentação em dia.',
   },
@@ -116,6 +124,7 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 1,
     featured: false,
     sold: false,
+    hidden: false,
     description:
       'Sala comercial em prédio moderno, com recepção, banheiro privativo e 1 vaga.\n\nBoa para consultório ou escritório. Perto do Fórum e da Assembleia.',
   },
@@ -132,6 +141,24 @@ export const SAMPLE_LISTINGS = [
     parkingSpots: 2,
     featured: false,
     sold: true,
+    hidden: false,
     description: 'Apartamento bem iluminado, com 1 suíte e varanda. Prédio com lazer completo.',
+  },
+  {
+    code: 'WA109',
+    title: 'Casa geminada com terraço no Sion',
+    type: 'Casa',
+    price: 980000,
+    area: 180,
+    neighborhood: 'Sion',
+    city: 'Belo Horizonte',
+    bedrooms: 3,
+    bathrooms: 3,
+    parkingSpots: 2,
+    featured: false,
+    sold: false,
+    hidden: true,
+    description:
+      'Casa geminada em rua arborizada, com sala em dois ambientes, cozinha integrada e terraço com churrasqueira.\n\nAinda em fase de fotos e documentação.',
   },
 ];

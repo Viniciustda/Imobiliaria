@@ -102,7 +102,7 @@ function setFilterSheetOpen(open) {
  * @brief Fills the catalog and reacts to the filter controls.
  *
  * @param root - element that holds the catalog section
- * @param listings - every listing
+ * @param listings - listings shown on the public site
  * @return object with applyQuickSearch(values) to set filters from the hero search
  */
 export function bindCatalog(root, listings) {

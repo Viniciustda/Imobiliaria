@@ -10,22 +10,22 @@
 
 /** Firebase web app settings, copied from the Firebase console. */
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyDjN0OrMedAMxeXQM5inZNnjoJCIeUEPng',
+  authDomain: 'imobiliaria-walter.firebaseapp.com',
+  projectId: 'imobiliaria-walter',
+  storageBucket: 'imobiliaria-walter.firebasestorage.app',
+  messagingSenderId: '945123849240',
+  appId: '1:945123849240:web:bec509d016d6f2b5523f6d',
 };
 
 /** Google account that can sign in to the admin panel, in lowercase. It must match firestore.rules. */
-export const adminEmail = 'admin_email@gmail.com';
+export const adminEmail = 'admwaltim@gmail.com';
 
 /** Cloudinary account that stores the listing photos. */
 export const cloudinaryConfig = {
-  cloudName: '',
-  uploadPreset: '',
-  folder: 'walter-abel/listings',
+  cloudName: 'in9gsrqj',
+  uploadPreset: 'imoveis-walter',
+  folder: 'imoveis',
 };
 
 /** Contact data shown on the site. */

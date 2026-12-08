@@ -97,7 +97,7 @@ function bindPortraitFallback(image) {
  * @brief Renders the home page.
  *
  * @param app - main element
- * @param listings - every listing
+ * @param listings - listings shown on the public site
  * @return function that stops the timers of the page
  */
 export function renderHome(app, listings) {

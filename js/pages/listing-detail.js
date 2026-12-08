@@ -44,7 +44,7 @@ function renderNotFound(app) {
  * @brief Picks listings for sale of the same type or neighborhood.
  *
  * @param listing - listing on the page
- * @param listings - every listing
+ * @param listings - listings shown on the public site
  * @return up to three listings
  */
 function relatedListings(listing, listings) {
@@ -93,7 +93,7 @@ function factTilesHtml(listing) {
  *
  * @param app - main element
  * @param listing - listing to show, or null when it was not found
- * @param listings - every listing, for the related section
+ * @param listings - listings shown on the public site, for the related section
  */
 export function renderListingDetail(app, listing, listings) {
   if (!listing) {
