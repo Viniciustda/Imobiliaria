@@ -3,7 +3,7 @@
  * @author Vinicius Trindade
  * @date Dec 8, 2026
  *
- * @brief Admin list of listings with search, counts and the edit, highlight, sold, hide and delete actions.
+ * @brief Admin list of listings with search, counts and the edit, share, highlight, sold, hide and delete actions.
  */
 
 import { compareSoldLastNewestFirst, coverPhoto } from '../data/listing-queries.js';
@@ -14,6 +14,7 @@ import { formatPrice } from '../ui/format.js';
 import { icon } from '../ui/icons.js';
 import { photoHtml } from '../ui/listing-photo.js';
 import { showToast } from '../ui/toast.js';
+import { shareListing } from './share-listing.js';
 
 const SAVE_ERROR_MESSAGE = 'Não deu para salvar. Confira a internet e tente de novo.';
 
@@ -68,6 +69,7 @@ function rowHtml(listing) {
       </div>
       <div class="row-actions">
         <button type="button" class="btn soft" data-action="edit" data-id="${id}">${icon('edit')}Editar</button>
+        <button type="button" class="btn soft" data-action="share" data-id="${id}">${icon('share')}Compartilhar</button>
         <button type="button" class="btn soft${listing.featured ? ' is-on' : ''}" data-action="feature" data-id="${id}" aria-pressed="${Boolean(listing.featured)}">${icon('star')}${listing.featured ? 'No topo' : 'Pôr no topo'}</button>
         ${saleButton}
         ${visibilityButton}
@@ -208,6 +210,9 @@ export async function renderListingList(container, { store, onCreate, onEdit, on
     switch (button.dataset.action) {
       case 'edit':
         onEdit(listing, listings);
+        break;
+      case 'share':
+        await shareListing(listing);
         break;
       case 'feature': {
         const featured = !listing.featured;

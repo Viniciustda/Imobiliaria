@@ -182,6 +182,13 @@ textarea { min-height: 200px; padding: 14px; line-height: 1.55; resize: vertical
 .modal h3 { font-size: 30px; margin-bottom: 10px; }
 .modal p { color: var(--muted); margin: 0 0 22px; font-size: 17px; }
 .modal-buttons { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+/* Choice lists: two columns, with the primary choice on its own row. */
+.modal-buttons.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modal-buttons.is-grid .btn { padding: 0 12px; }
+.modal-buttons.is-grid .btn.primary { grid-column: 1 / -1; }
+@media (max-width: 340px) {
+  .modal-buttons.is-grid { grid-template-columns: 1fr; }
+}
 
 /* Toast */
 .toast {

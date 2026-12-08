@@ -1,6 +1,6 @@
 # Imobiliaria
 
-Website for a real estate broker. Visitors browse the listings, filter them by price, region, type and features, open each listing with its photo gallery and contact the broker on WhatsApp with a ready message. A private admin panel lets the broker create, edit, highlight, mark as sold, hide from the site and delete listings.
+Website for a real estate broker. Visitors browse the listings, filter them by price, region, type and features, open each listing with its photo gallery and contact the broker on WhatsApp with a ready message. A private admin panel lets the broker create, edit, highlight, mark as sold, hide from the site, share with clients and delete listings.
 
 The site is plain HTML, CSS and JavaScript modules, with no build step. It runs on GitHub Pages, stores data in Cloud Firestore, signs in with Firebase Auth and keeps photos on Cloudinary.
 
@@ -20,7 +20,8 @@ The site is plain HTML, CSS and JavaScript modules, with no build step. It runs 
 │   │   ├── listing-form.js      # Create and edit form
 │   │   ├── listing-list.js      # Listing list and its actions
 │   │   ├── login-view.js        # Sign-in view
-│   │   └── photo-manager.js     # Photo uploads, cover and order
+│   │   ├── photo-manager.js     # Photo uploads, cover and order
+│   │   └── share-listing.js     # Sends a listing page to a client
 │   ├── data/
 │   │   ├── demo-store.js        # Same interface, backed by localStorage
 │   │   ├── firebase-store.js    # Listings in Firestore and Google sign-in
@@ -37,7 +38,7 @@ The site is plain HTML, CSS and JavaScript modules, with no build step. It runs 
 │   ├── ui/
 │   │   ├── catalog.js           # Catalog with filters and results
 │   │   ├── contact-section.js   # Contact band
-│   │   ├── dialog.js            # Confirmation dialog
+│   │   ├── dialog.js            # Choice and confirmation dialogs
 │   │   ├── escape.js            # HTML escaping
 │   │   ├── filters.js           # Filter state, filtering and sorting
 │   │   ├── format.js            # Price, area and count formatting
