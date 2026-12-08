@@ -40,7 +40,7 @@ async function drawResized(file, longestSide) {
     context.fillStyle = '#ffffff';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    drawWatermark(canvas);
+    await drawWatermark(canvas);
     return canvas;
   } finally {
     URL.revokeObjectURL(objectUrl);

@@ -48,7 +48,7 @@ export function heroHtml(slides) {
     <section class="hero" id="inicio">
       ${backdrop}${link}${dots}
       <div class="hero-text">
-        <div class="eyebrow">Walter Abel · Corretor de imóveis</div>
+        <div class="eyebrow">Walter Abel · Negócios Imobiliários</div>
         <h1>Seu próximo endereço começa aqui.</h1>
         <p>Casas, apartamentos e terrenos escolhidos a dedo, com atendimento direto e sem pressa.</p>
       </div>
