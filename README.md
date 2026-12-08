@@ -12,9 +12,10 @@ The site is plain HTML, CSS and JavaScript modules, with no build step. It runs 
 │   ├── apple-touch-icon.png     # Home screen icon
 │   ├── favicon-32.png           # Browser tab icon
 │   ├── favicon.svg              # Old WA monogram icon, not linked by the site
-│   ├── logo-mark.png            # Compass mark for placeholders and the agent card
+│   ├── logo-mark.png            # Compass mark for the brand, placeholders and the agent card
+│   ├── logo-script.png          # "Walter Abel" script for the header, footer and sign-in brand
 │   ├── logo-watermark.png       # Transparent broker logo burned into listing photos
-│   ├── logo.png                 # Broker logo
+│   ├── logo.png                 # Full broker logo for the Instagram story
 │   └── walter.jpg               # Broker portrait
 ├── css/
 │   ├── admin.css                # Admin panel, loaded only when it opens

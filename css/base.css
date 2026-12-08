@@ -10,6 +10,7 @@
   color-scheme: light;
   --background: #FAF9F5;
   --ink: #173D40;
+  --logo-teal: #023C44;
   --muted: #546964;
   --background-sand: #F1ECDF;
   --background-sage: #E3ECE6;
@@ -73,8 +74,23 @@ svg.icon {
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
-.brand { display: flex; align-items: center; flex: none; text-decoration: none; min-height: 44px; }
-.brand-logo { display: block; width: auto; height: 50px; }
+/* Brand: compass, script name and tagline as real text, sized from two variables. */
+.brand {
+  --brand-mark-size: 48px; --brand-script-height: 38px;
+  display: flex; align-items: center; gap: 2px; flex: none; text-decoration: none; min-height: 44px;
+}
+.brand-mark { display: block; width: var(--brand-mark-size); height: var(--brand-mark-size); }
+.brand-wordmark { display: flex; flex-direction: column; align-items: center; }
+.brand-script { display: block; width: auto; height: var(--brand-script-height); }
+.brand-tagline {
+  font: 500 calc(var(--brand-script-height) * .27)/1 var(--sans); color: var(--logo-teal);
+  text-transform: uppercase; letter-spacing: .12em; white-space: nowrap;
+  /* Cancels the spacing after the last letter so the line stays centered. */
+  margin: calc(var(--brand-script-height) * .08) -.12em 0 0;
+}
+@media (max-width: 760px) {
+  .site-header .brand { --brand-mark-size: 42px; --brand-script-height: 34px; }
+}
 .site-nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
 .nav-link {
   text-decoration: none; font-size: 15px; padding: 0 12px; min-height: 44px;
@@ -100,7 +116,6 @@ svg.icon {
 .btn svg.logo { width: 20px; height: 20px; fill: currentColor; }
 @media (max-width: 720px) {
   .nav-link { display: none; }
-  .site-header .brand-logo { height: 44px; }
   .site-nav .btn span { display: none; }
   .site-nav .btn { padding: 0 14px; }
 }
@@ -150,7 +165,7 @@ textarea { min-height: 200px; padding: 14px; line-height: 1.55; resize: vertical
   background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
 }
 .footer-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
-.site-footer .brand-logo { height: 60px; }
+.site-footer .brand { --brand-mark-size: 60px; --brand-script-height: 46px; }
 .footer-social { display: flex; gap: 10px; }
 .footer-social a {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;

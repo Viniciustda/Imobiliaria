@@ -40,7 +40,13 @@ export function renderLoginView(container, store) {
   const buttonContent = isDemoMode ? 'Entrar (modo demonstração)' : `${GOOGLE_LOGO}Entrar com Google`;
   container.innerHTML = `
     <div class="login-card">
-      <img class="login-logo" src="assets/logo.png" alt="Walter Abel Negócios Imobiliários" width="640" height="206">
+      <div class="brand login-brand">
+        <img class="brand-mark" src="assets/logo-mark.png" alt="" width="256" height="256">
+        <span class="brand-wordmark">
+          <img class="brand-script" src="assets/logo-script.png" alt="Walter Abel" width="497" height="119">
+          <span class="brand-tagline">Negócios Imobiliários</span>
+        </span>
+      </div>
       <h1>Área do Walter</h1>
       <p class="note">Esta página não aparece no site. Só quem tem o endereço chega aqui, e só a conta Google do Walter entra.</p>
       <button type="button" class="btn ${isDemoMode ? 'primary' : 'google'} big" id="sign-in">${buttonContent}</button>
