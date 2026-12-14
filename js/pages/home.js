@@ -6,12 +6,10 @@
  * @brief Home page: hero, quick search, catalog, about and contact sections.
  */
 
-import { brokerRegistration } from '../config.js';
 import { LISTING_TYPES } from '../data/listing-types.js';
 import { slideshowListings, uniqueNeighborhoods } from '../data/listing-queries.js';
 import { bindCatalog, catalogSectionHtml, currentFilters } from '../ui/catalog.js';
 import { contactSectionHtml } from '../ui/contact-section.js';
-import { escapeHtml } from '../ui/escape.js';
 import { optionsHtml, PRICE_STEPS } from '../ui/filters.js';
 import { heroHtml, startSlideshow } from '../ui/hero.js';
 import { icon, WHATSAPP_LOGO } from '../ui/icons.js';
@@ -51,7 +49,6 @@ function quickSearchHtml(neighborhoods) {
  * @return HTML markup
  */
 function aboutSectionHtml() {
-  const registration = brokerRegistration ? `<p class="registration">${escapeHtml(brokerRegistration)}</p>` : '';
   return `
     <div class="band band-about" id="sobre">
       <div class="wrap">
@@ -62,13 +59,13 @@ function aboutSectionHtml() {
           </div>
           <div>
             <h2>Walter Abel</h2>
-            ${registration}
-            <p>Corretor de imóveis autônomo em Belo Horizonte e região. Cada cliente é atendido por mim, do primeiro contato à entrega das chaves.</p>
-            <p>Se você quer comprar, vender ou só tirar uma dúvida, é só chamar no WhatsApp.</p>
+            <p>Especialista Imobiliário, registro CRECI-MG Nº 48.316 e Perito Avaliador, registro CNAI nº 49.640.</p>
+            <p>Ao longo de meu aprendizado, desenvolvi o conhecimento e as habilidades para fazer avaliações imparciais por um preço justo, dedicando toda a atenção ao cliente, com segurança, respeito e comodidade. Avalio os imóveis, oferecendo uma análise objetiva dentro de tudo aquilo que é necessário numa avaliação, elaborando um estudo de mercado, com uma metodologia eficaz.</p>
+            <p>Se você quer comprar, vender, avaliar ou só tirar uma dúvida, é só chamar no WhatsApp que terei prazer em ajudá-lo.</p>
             <div class="features">
-              <div>${icon('talk')}<b>Atendimento direto</b>Você fala com o corretor, sem intermediários.</div>
-              <div>${icon('key')}<b>Do início ao fim</b>Visitas, negociação e documentação.</div>
-              <div>${icon('shield')}<b>Transparência</b>Preço claro e informação completa.</div>
+              <div>${icon('talk')}<b>Atendimento direto</b>Cada cliente é atendido por mim, do primeiro contato à entrega das chaves, sem intermediários.</div>
+              <div>${icon('key')}<b>Do início ao fim</b>Avaliação, visita, negociação e documentação.</div>
+              <div>${icon('shield')}<b>Transparência</b>Preço justo de mercado e informação completa.</div>
             </div>
             <a class="btn primary" href="${whatsappUrl(GENERAL_MESSAGE)}" target="_blank" rel="noopener">${WHATSAPP_LOGO}Conversar no WhatsApp</a>
           </div>

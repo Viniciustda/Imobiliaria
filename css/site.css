@@ -196,7 +196,6 @@
 }
 .about h2 { font-size: clamp(40px, 5vw, 60px); margin-bottom: 18px; }
 .about p { color: var(--muted); max-width: 58ch; margin: 0 0 16px; }
-.about .registration { font-size: 15px; color: var(--gold-dark); font-weight: 600; margin-top: -8px; }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 30px; }
 .features div { background: var(--card); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); font-size: 15px; }
 .features b { display: block; margin: 8px 0 2px; font-size: 16px; }
@@ -214,7 +213,10 @@
 .contact-band::before { right: -120px; top: -120px; width: 420px; height: 420px; }
 .contact-band::after { right: -40px; top: -40px; width: 260px; height: 260px; border-color: rgba(212, 175, 55, .3); }
 .contact-band .wrap { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); position: relative; z-index: 1; }
-.contact-band h2 { font-size: clamp(38px, 5vw, 60px); margin: 10px 0 14px; max-width: 14ch; }
+.contact-band h2 { font-size: clamp(38px, 5vw, 60px); margin: 10px 0 14px; }
+@media (min-width: 761px) {
+  .contact-band .heading-line { display: block; }
+}
 .contact-band p { color: #D5E2DF; margin: 0 0 30px; max-width: 50ch; }
 .contact-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 .contact-button {

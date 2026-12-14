@@ -24,8 +24,8 @@ export function contactSectionHtml() {
     <section class="contact-band" id="contato">
       <div class="wrap">
         <div class="eyebrow">Contato</div>
-        <h2>Vamos encontrar o seu imóvel?</h2>
-        <p>Mande uma mensagem. Eu respondo pessoalmente e marco a visita no melhor horário para você.</p>
+        <h2><span class="heading-line">Vamos encontrar seu futuro imóvel?</span> <span class="heading-line">Ou vamos avaliar o seu?</span></h2>
+        <p>Mande uma mensagem, ou ligue direto. Eu respondo pessoalmente e marco uma visita no melhor horário para você.</p>
         <div class="contact-buttons">
           <a class="contact-button" href="${whatsappUrl(GENERAL_MESSAGE)}" target="_blank" rel="noopener">
             <span class="contact-icon whatsapp">${WHATSAPP_LOGO}</span>

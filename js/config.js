@@ -36,8 +36,8 @@ export const contactInfo = {
   instagramUrl: 'https://www.instagram.com/admwaltim/',
 };
 
-/** Broker registration text, such as "CRECI-MG 00000". Hidden when empty. */
-export const brokerRegistration = '';
+/** Broker registration shown in the footer. Hidden when empty. */
+export const brokerRegistration = 'CRECI-MG Nº 48.316';
 
 /** Logo burned into every listing photo before upload, as a path or URL. Skipped when empty. */
 export const watermarkLogoUrl = 'assets/logo-watermark.png';
