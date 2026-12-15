@@ -50,7 +50,7 @@ export function heroHtml(slides) {
       <div class="hero-text">
         <div class="eyebrow">Walter Abel · Negócios Imobiliários</div>
         <h1>Seu próximo endereço começa aqui.</h1>
-        <p>Casas, apartamentos e terrenos escolhidos a dedo, com atendimento direto e sem pressa.</p>
+        <p>Casas, apartamentos e terrenos escolhidos com atenção e carinho, com atendimento direto e sem pressa.</p>
       </div>
     </section>`;
 }
